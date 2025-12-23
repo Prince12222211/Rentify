@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card mb-3 shadow-sm">
+        <div class="row g-0">
+          <div class="col-md-5">
+            <div class="vehicle-detail-img" style="background-image:url('{% if vehicle.image %}{{ vehicle.image.url }}{% else %}/static/img/vehicle-placeholder.jpg{% endif %}')"></div>
+          </div>
+          <div class="col-md-7">
+            <div class="card-body">
+              <h3 class="card-title">{{ vehicle.make }} {{ vehicle.model }}</h3>
+              <p class="text-muted mb-1">Year: {{ vehicle.year }}</p>
+              <p class="mb-2">Owner: <strong>{{ vehicle.owner.username if vehicle.owner else 'N/A' }}</strong></p>
+              <div class="mb-3">
+                {% if vehicle.available %}
+                  <span class="badge bg-success">Available</span>
+                {% else %}
+                  <span class="badge bg-secondary">Unavailable</span>
+                {% endif %}
+                <span class="ms-2 price fs-5">₹{{ vehicle.price_per_day }} / day</span>
+              </div>
+              <p class="text-muted">A reliable vehicle for daily commutes and long trips. Clean, serviced and well maintained.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Details</h5>
+          <ul>
+            <li>Make: {{ vehicle.make }}</li>
+            <li>Model: {{ vehicle.model }}</li>
+            <li>Year: {{ vehicle.year }}</li>
+            <li>Price per day: ₹{{ vehicle.price_per_day }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card booking-card shadow-sm sticky-top">
+        <div class="card-body">
+          <h5 class="card-title">Book this vehicle</h5>
+          <form method="post">
+            {% csrf_token %}
+            <div class="mb-2">
+              <label for="start_date" class="form-label">Start date</label>
+              <input type="date" id="start_date" name="start_date" class="form-control" required>
+            </div>
+            <div class="mb-2">
+              <label for="end_date" class="form-label">End date</label>
+              <input type="date" id="end_date" name="end_date" class="form-control" required>
+            </div>
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg">Book Now</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

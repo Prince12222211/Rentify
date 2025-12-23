@@ -1,0 +1,20 @@
+/* Custom styles for Rentify UI */
+.vehicle-card { border: none; overflow: hidden; }
+.vehicle-card .vehicle-img { height: 170px; background-size: cover; background-position: center; }
+.vehicle-card .price { font-size: 1.1rem; }
+.vehicle-card:hover { transform: translateY(-4px); transition: transform .18s ease; }
+.vehicle-detail-img { height: 100%; min-height: 220px; background-size: cover; background-position: center; }
+.booking-card { top: 20px; }
+.badge { font-size: .85rem; }
+.hero { background: linear-gradient(90deg, #ffffff 0%, #f8f9fa 100%); }
+.price { color: #0d6efd; }
+.text-primary { color: #0d6efd !important; }
+
+/* Responsive tweaks */
+@media (max-width: 767px) {
+  .vehicle-card .vehicle-img { height: 140px; }
+  .vehicle-detail-img { min-height: 160px; }
+}
+
+/* Placeholder image if static image not provided */
+/* Add a small default placeholder under static/img/vehicle-placeholder.jpg if desired */
